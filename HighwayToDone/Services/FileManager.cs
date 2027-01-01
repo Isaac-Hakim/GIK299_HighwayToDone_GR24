@@ -1,7 +1,7 @@
-using HighwayToDone.Models;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using HighwayToDone.Models;
 
 public class FileManager
 {
@@ -38,6 +38,8 @@ public class FileManager
             }
             else
             {
+                // Kalendern läses bara första gången.
+                // Annars skulle borttagna spelningar komma tillbaka.
                 data = new SavedData();
                 data.Gigs = ReadCalendar();
             }
@@ -90,6 +92,7 @@ public class FileManager
 
             string json = JsonSerializer.Serialize(data, options);
 
+            // Skriv klart den nya filen innan den gamla ersätts.
             string tempPath = savePath + ".tmp";
 
             File.WriteAllText(tempPath, json);
@@ -137,6 +140,7 @@ public class FileManager
                 "Kalenderns rubrikrad är felaktig.");
         }
 
+        // Börja på rad 1 eftersom rad 0 innehåller rubriker.
         for (int i = 1; i < lines.Length; i++)
         {
             if (string.IsNullOrWhiteSpace(lines[i]))
@@ -186,6 +190,7 @@ public class FileManager
 
     private void CheckData(SavedData data)
     {
+        // Kontrollera sparfilen innan listorna används.
         if (data.Tasks == null || data.Gigs == null)
         {
             throw new InvalidDataException(
@@ -243,8 +248,10 @@ public class FileManager
     }
 }
 
+// Båda listorna sparas tillsammans i samma JSON-fil.
 public class SavedData
 {
+    // Båda listorna måste finnas när en sparfil läses.
     [JsonRequired]
     public List<TodoItem> Tasks { get; set; } = new List<TodoItem>();
 
