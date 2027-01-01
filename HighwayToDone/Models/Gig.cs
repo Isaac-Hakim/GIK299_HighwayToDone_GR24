@@ -14,8 +14,7 @@ public class Gig
     {
         Id = id;
         Band = band;
-        Date = date;
-        Venue = venue;
+        Date = date;Venue = venue;
         City = city;
         Price = price;
     }
