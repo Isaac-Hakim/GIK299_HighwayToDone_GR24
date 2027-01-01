@@ -1,3 +1,4 @@
+// Verified CRUD and conflict checks.
 using HighwayToDone.Models;
 
 public class GigManager
